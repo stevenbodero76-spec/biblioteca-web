@@ -390,6 +390,24 @@ class AuditRemediationAndWorkflowsTest extends TestCase
             ->assertSessionHasErrors(['nombres', 'apellidos', 'dni_codigo', 'telefono']);
 
         $this->assertDatabaseMissing('users', ['email' => 'validacion.strict@example.com']);
+
+        // Un correo ya registrado debe devolver mensaje claro en español (nunca clave cruda validation.unique)
+        $this->seed(DatabaseSeeder::class);
+        $this->from('/login')->post(route('register.post'), [
+            'auth_mode' => 'register',
+            'nombres' => 'Juan',
+            'apellidos' => 'Perez',
+            'email' => 'admin@novaether.com',
+            'password' => 'secreto123',
+            'password_confirmation' => 'secreto123',
+        ])
+            ->assertRedirect('/login')
+            ->assertSessionHasErrors('email');
+
+        $this->assertSame(
+            'Este correo electrónico ya está registrado en una cuenta existente. Inicia sesión o usa otro correo.',
+            session('errors')->first('email')
+        );
     }
 
     public function test_admin_navigation_hides_client_estanteria_and_renders_library_control_sidebar(): void

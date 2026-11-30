@@ -45,7 +45,11 @@ class ReaderRequest extends FormRequest
             'nombres.regex' => 'El campo nombres solo puede contener letras y espacios (sin números).',
             'apellidos.regex' => 'El campo apellidos solo puede contener letras y espacios (sin números).',
             'dni_codigo.regex' => 'El DNI / documento debe contener solo números (de 6 a 20 dígitos, sin letras).',
+            'dni_codigo.unique' => 'Ese número de DNI / documento ya pertenece a otro lector registrado.',
             'telefono.regex' => 'El teléfono solo debe contener números (de 7 a 15 dígitos, sin letras).',
+            'email.unique' => 'Este correo electrónico ya está registrado en una cuenta existente. Inicia sesión o usa otro correo.',
+            'password.confirmed' => 'Las dos contraseñas no coinciden.',
+            'password.min' => 'La contraseña debe tener al menos :min caracteres.',
         ];
     }
 
