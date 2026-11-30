@@ -52,6 +52,12 @@
                         </option>
                     @endforeach
                 </select>
+                @if($readers->isEmpty())
+                    <p class="mt-2 text-xs text-amber-300">
+                        ⚠️ Aún no hay lectores registrados en el directorio.
+                        <a href="{{ route('readers.create') }}" class="font-extrabold underline hover:text-amber-200">+ Registrar lector ahora →</a>
+                    </p>
+                @endif
             </div>
         @else
             @if($miPerfilReader)

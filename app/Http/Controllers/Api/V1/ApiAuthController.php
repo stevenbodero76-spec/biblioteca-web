@@ -44,7 +44,8 @@ class ApiAuthController extends Controller
                 'reader' => $user->reader ? [
                     'id' => $user->reader->id,
                     'dni_codigo' => $user->reader->dni_codigo,
-                    'etiqueta_plan' => $user->reader->etiquetaPlan(),
+                    'categoria_lector' => $user->reader->etiquetaSegmento(),
+                    'etiqueta_plan' => $user->reader->etiquetaSegmento(),
                     'puntos_karma' => $user->reader->puntos_karma,
                     'estado' => $user->reader->estado,
                 ] : null,

@@ -129,7 +129,7 @@
                         <span class="text-xs font-extrabold leading-tight truncate">{{ $item['label'] }}</span>
                     </div>
 
-                    @if(!empty($item['badge']))
+                    @if(isset($item['badge']) && $item['badge'] !== '')
                         <span class="shrink-0 rounded-full {{ $item['badge_class'] }}">
                             {{ $item['badge'] }}
                         </span>

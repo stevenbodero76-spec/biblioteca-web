@@ -120,7 +120,7 @@
                             </td>
                         @endif
                         <td class="py-3.5 px-4 text-xs">
-                            <p class="font-semibold text-slate-200">{{ $loan->etiquetaMetodoPago() }}</p>
+                            <p class="font-semibold text-slate-200">{{ $loan->etiquetaModalidad() }}</p>
                             <span class="text-[10px] font-bold text-emerald-300">Acceso Público Gratuito</span>
                         </td>
                         <td class="py-3.5 px-4 text-xs text-slate-300">

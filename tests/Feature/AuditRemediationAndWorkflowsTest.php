@@ -45,7 +45,20 @@ class AuditRemediationAndWorkflowsTest extends TestCase
         $this->actingAs($admin)
             ->get(route('profile.edit'))
             ->assertOk()
-            ->assertSee('Administrador General');
+            ->assertSee('Mi Perfil Admin')
+            ->assertSee('Administrador')
+            ->assertDontSee('Movimientos de Puntos Nova')
+            ->assertDontSee('Teléfono / WhatsApp');
+
+        $this->actingAs($admin)
+            ->put(route('profile.update'), [
+                'nombres' => 'Administrador',
+                'apellidos' => 'Principal',
+                'email' => 'admin@novaether.com',
+            ])
+            ->assertRedirect();
+
+        $this->assertSame('Administrador Principal', $admin->fresh()->name);
     }
 
     public function test_external_import_creates_default_category_when_empty_and_rejects_unsafe_urls(): void
@@ -444,5 +457,58 @@ class AuditRemediationAndWorkflowsTest extends TestCase
             ->assertSee(route('favorites.index'))
             ->assertSee('Estantería')
             ->assertDontSee('id="admin-control-sidebar"', false);
+    }
+
+    public function test_admin_sidebar_renders_zero_badges_and_every_panel_route_has_active_actions(): void
+    {
+        $admin = User::factory()->create(['rol' => 'admin', 'name' => 'Admin Limpio']);
+        $category = Category::create(['nombre' => 'Tecnología', 'icono' => '💻', 'descripcion' => 'Sistemas']);
+        $book = Book::create([
+            'category_id' => $category->id,
+            'isbn' => '9781234567890',
+            'titulo' => 'Arquitectura Limpia',
+            'autor' => 'Robert Martin',
+            'formato' => 'digital',
+            'stock_total' => 2,
+            'stock_disponible' => 2,
+            'archivo_pdf' => 'https://openlibrary.org/works/OL123W',
+        ]);
+
+        // Con 0 préstamos, 0 lectores, 0 espera, 0 reclamos y 0 reseñas las insignias "0" deben renderizarse
+        $dashboardResponse = $this->actingAs($admin)
+            ->get(route('dashboard'))
+            ->assertOk();
+
+        $html = $dashboardResponse->getContent();
+        $this->assertGreaterThanOrEqual(5, substr_count($html, ">\n                            0\n                        </span>") + substr_count($html, '>0<'));
+
+        // Ninguna tarjeta ni ficha muestra "Guardar en Estantería" al Admin
+        $this->actingAs($admin)
+            ->get(route('books.show', $book))
+            ->assertOk()
+            ->assertDontSee('Guardar en Estantería')
+            ->assertSee('Editar Obra / Stock');
+
+        // Todas las rutas del sidebar Admin cargan sin errores y muestran guía cuando falta crear lectores
+        foreach ([
+            route('dashboard'),
+            route('admin.books.index'),
+            route('books.create'),
+            route('admin.categories.index'),
+            route('loans.index'),
+            route('readers.index'),
+            route('admin.waitlists.index'),
+            route('admin.complaints.index'),
+            route('admin.reviews.index'),
+            route('profile.edit'),
+        ] as $adminRoute) {
+            $this->actingAs($admin)->get($adminRoute)->assertOk();
+        }
+
+        $this->actingAs($admin)
+            ->get(route('loans.create'))
+            ->assertOk()
+            ->assertSee('Aún no hay lectores registrados en el directorio.')
+            ->assertSee(route('readers.create'));
     }
 }

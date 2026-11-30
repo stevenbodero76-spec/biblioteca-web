@@ -56,7 +56,7 @@
                         {{ $book->category->icono }} {{ $book->category->nombre }}
                     </span>
 
-                    @auth
+                    @if(auth()->check() && auth()->user()->esCliente())
                         <form action="{{ route('favorites.toggle', $book) }}" method="POST" class="shrink-0 js-favorite-form">
                             @csrf
                             <button type="submit" data-no-loading="true"
@@ -65,7 +65,7 @@
                                 {{ $esFavorito ? '❤️' : '🤍' }}
                             </button>
                         </form>
-                    @endauth
+                    @endif
                 </div>
 
                 <a href="{{ route('books.show', $book) }}" class="block group">

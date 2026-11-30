@@ -232,7 +232,7 @@
                         <a href="{{ route('favorites.index') }}" class="block px-3 py-2 rounded-xl text-xs font-bold text-rose-300 hover:bg-slate-800">❤️ Mi Estantería</a>
                     @endif
                     <a href="{{ route('loans.index') }}" class="block px-3 py-2 rounded-xl text-xs font-bold text-amber-300 hover:bg-slate-800">{{ auth()->user()->esCliente() ? '🎫 Tickets QR y Reservas' : '🎫 Préstamos' }}</a>
-                    <a href="{{ route('profile.edit') }}" class="block px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800">👤 Mi Perfil y Karma</a>
+                    <a href="{{ route('profile.edit') }}" class="block px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800">{{ auth()->user()->esAdmin() ? '⚙️ Mi Perfil Admin' : '👤 Mi Perfil y Karma' }}</a>
                     @if(auth()->user()->esAdmin())
                         <div class="pt-2 mt-2 border-t border-slate-800 space-y-1">
                             <a href="{{ route('dashboard') }}" class="block px-3 py-2 rounded-xl text-xs font-bold text-emerald-300 hover:bg-slate-800">📊 Panel Ejecutivo Admin</a>

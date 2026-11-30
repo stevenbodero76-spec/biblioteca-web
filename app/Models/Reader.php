@@ -61,11 +61,6 @@ class Reader extends Model
             ->count();
     }
 
-    public function etiquetaPlan(): string
-    {
-        return $this->etiquetaSegmento();
-    }
-
     public function etiquetaSegmento(): string
     {
         return match ($this->tipo) {

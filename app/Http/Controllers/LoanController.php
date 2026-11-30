@@ -94,7 +94,7 @@ class LoanController extends Controller
             'isbn' => $loan->book->isbn,
             'lector' => $loan->reader->nombre_completo,
             'dni' => $loan->reader->dni_codigo,
-            'modalidad' => $loan->etiquetaMetodoPago(),
+            'modalidad' => $loan->etiquetaModalidad(),
             'vence' => $loan->fecha_devolucion_esperada->format('Y-m-d'),
         ], JSON_UNESCAPED_UNICODE);
 

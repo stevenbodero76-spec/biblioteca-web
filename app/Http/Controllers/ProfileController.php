@@ -35,11 +35,16 @@ class ProfileController extends Controller
         $reader = $user->reader;
 
         $identity = ReaderRequest::identityRules(false);
+        $apellidosRules = $identity['apellidos'];
+
+        if (! $reader) {
+            $apellidosRules[0] = 'nullable';
+        }
 
         $datos = $request->validate([
             'nombres' => $identity['nombres'],
-            'apellidos' => $identity['apellidos'],
-            'telefono' => $identity['telefono'],
+            'apellidos' => $apellidosRules,
+            'telefono' => $reader ? $identity['telefono'] : ['nullable', 'string', 'max:20'],
             'email' => [
                 'required',
                 'email',
@@ -51,7 +56,7 @@ class ProfileController extends Controller
 
         DB::transaction(function () use ($user, $reader, $datos) {
             $user->update([
-                'name' => trim($datos['nombres'].' '.$datos['apellidos']),
+                'name' => trim($datos['nombres'].' '.($datos['apellidos'] ?? '')),
                 'email' => $datos['email'],
             ]);
 

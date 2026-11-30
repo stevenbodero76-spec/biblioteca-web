@@ -56,7 +56,7 @@
                     </div>
                     <div>
                         <span class="block text-[10px] font-extrabold uppercase text-slate-400">Modalidad</span>
-                        <span class="text-xs font-bold text-white">{{ $loan->etiquetaMetodoPago() }}</span>
+                        <span class="text-xs font-bold text-white">{{ $loan->etiquetaModalidad() }}</span>
                     </div>
                     <div>
                         <span class="block text-[10px] font-extrabold uppercase text-slate-400">Fecha de Salida</span>

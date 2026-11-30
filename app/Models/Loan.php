@@ -58,7 +58,7 @@ class Loan extends Model
         return $this->book?->formato === 'digital';
     }
 
-    public function etiquetaMetodoPago(): string
+    public function etiquetaModalidad(): string
     {
         return 'Préstamo Público Gratuito';
     }

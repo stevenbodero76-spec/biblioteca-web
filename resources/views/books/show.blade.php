@@ -20,12 +20,14 @@
 
     <div class="flex items-center gap-2">
         @auth
-            <form action="{{ route('favorites.toggle', $book) }}" method="POST">
-                @csrf
-                <button type="submit" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl transition {{ $esFavorito ? 'text-rose-400 border-rose-500/40' : 'text-slate-200' }}">
-                    {{ $esFavorito ? '❤️ En Mi Estantería' : '🤍 Guardar en Estantería' }}
-                </button>
-            </form>
+            @if(auth()->user()->esCliente())
+                <form action="{{ route('favorites.toggle', $book) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl transition {{ $esFavorito ? 'text-rose-400 border-rose-500/40' : 'text-slate-200' }}">
+                        {{ $esFavorito ? '❤️ En Mi Estantería' : '🤍 Guardar en Estantería' }}
+                    </button>
+                </form>
+            @endif
 
             @if(auth()->user()->esAdmin())
                 <a href="{{ route('books.edit', $book) }}" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
